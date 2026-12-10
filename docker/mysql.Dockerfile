@@ -1,0 +1,3 @@
+FROM mysql:26
+
+EXPOSE 3306

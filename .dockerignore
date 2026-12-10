@@ -1,0 +1,3 @@
+.dockignore
+.git
+docker/

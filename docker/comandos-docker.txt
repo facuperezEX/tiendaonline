@@ -1,0 +1,26 @@
+# LEVANTAR CONTENEDOR CON DOCKERFILE (desde la carpeta raíz)
+
+1. Construir la imagen:
+docker build -f [ubicacion_dockerfile] -t [nombre_imagen:tag] .
+
+2. Crear y arrancar el contenedor:
+docker run -d -p [puerto_local:puerto_contenedor] --name [nombre_contenedor] [imagen]
+
+# LEVANTAR CONTENEDOR CON COMPOSE (desde la carpeta raíz)
+
+docker compose -f docker/compose.yaml up -d --build
+
+ANEXO - REFERENCIAS
+
+# docker build
+-f: indicar la ruta del archivo Dockerfile
+-t: asignar nombre (y tag opcional) de la imagen
+
+# docker run
+-p: mapear puertos (puerto_local:puerto_contenedor)
+-d: ejecutar el contenedor en segundo plano
+--name: setear nombre del contenedor 
+
+# docker compose
+up: levante redes, volumenes y servicios
+--build: fuerza la reconstruccion de imagenes desde Dockerfile
