@@ -1,14 +1,7 @@
-# Enciende el motor para modificar las URLs
 RewriteEngine On
 
-# 1. Dejar pasar cualquier archivo dentro de /public/
-RewriteRule ^public/ - [L]
+# Evita bucles si la petición ya apunta a /public
+RewriteCond %{REQUEST_URI} !^/public/
 
-# 2. Si alguien escribe .php en la URL (excepto index.php), quitarlo de la barra
-RewriteCond %{THE_REQUEST} \s/+(.+?)\.php[\s?] [NC]
-RewriteCond %{REQUEST_URI} !^/index\.php$ [NC]
-RewriteRule ^ /%1 [R=302,NE,L]
-
-# 3. Todo lo demás pasa internamente por index.php
-RewriteRule ^ index.php [QSA,L]
-
+# Redirige internamente todo el tráfico hacia la carpeta /public
+RewriteRule ^(.*)$ /public/$1 [L]
