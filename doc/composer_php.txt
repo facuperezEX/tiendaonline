@@ -1,0 +1,6 @@
+# Actualizar el autoload composer
+
+Ingresar a la consola bash del contenedor php y ejecutar el segundo comando
+    docker exec -it [id-contendor] bash
+    composer dump-autoload 
+
