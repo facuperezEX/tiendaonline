@@ -1,5 +1,6 @@
 {
     "name": "tiendaonline/app",
+    "version": "1.0",
     "autoload": {
         "psr-4": {
             "app\\": "app/"
