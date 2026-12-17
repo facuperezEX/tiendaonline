@@ -11,3 +11,7 @@ RUN a2enmod rewrite
 
 # Instala el composer 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+# Instala las extensiones PDO y PDO_MYSQL
+RUN docker-php-ext-install pdo pdo_mysql
+
