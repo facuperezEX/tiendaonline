@@ -1,6 +1,10 @@
 # Enciende el motor para modificar las URLs
 RewriteEngine On
 
+# 0. Descarta favicon.ico y peticiones automáticas de Chrome DevTools
+RewriteRule ^favicon\.ico$ - [R=204,L]
+RewriteRule ^\.well-known/ - [R=204,L]
+
 # 1. Dejar pasar cualquier archivo dentro de /public/
 RewriteRule ^public/ - [L]
 
@@ -10,5 +14,7 @@ RewriteCond %{REQUEST_URI} !^/index\.php$ [NC]
 RewriteRule ^ /%1 [R=302,NE,L]
 
 # 3. Todo lo demás pasa internamente por index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.php [QSA,L]
 
