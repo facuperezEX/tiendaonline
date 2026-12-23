@@ -24,8 +24,13 @@ class Conexion {
             $user = $config['user'];
             $pass = $config['pass'];
 
+            $opciones = [
+                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+            ];
+
             // instanciación de db
-            self::$instancia = new PDO($dsn, $user, $pass);
+            self::$instancia = new PDO($dsn, $user, $pass, $opciones);
         }   
         
         return self::$instancia;
