@@ -1,0 +1,4 @@
+# Seguimiento de peticiones en el servidor
+
+Insertar en la consola el siguente comando:
+    docker logs -f [id-contenedor]
